@@ -11,15 +11,15 @@ class PostController extends Controller
 {
     public function index()
     {
-
-        return view('index');
+        $posts = Post::with('user')->latest()->get();
+        return view('index', compact('posts'));
     }
 
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'required| string| max:255',
-            'content' => 'required| string| max:100',
+            'title' => 'required|string|max:255',
+            'content' => 'required|string|max:100',
         ]);
 
         if ($validator->fails()) {
@@ -34,5 +34,47 @@ class PostController extends Controller
         $post->save();
 
         return redirect()->route('posts.index')->with('success', 'ポストを投稿しました');
+    }
+
+    public function destroy(Post $post)
+    {
+        if ($post->user_id !== Auth::id()) {
+            abort(403);
+        }
+        
+        $post->delete();
+
+        return redirect()->route('posts.index')->with('success', 'ポストを削除しました！');
+    }
+
+    public function edit(Post $post)
+    {
+        if ($post->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        return view('posts.edit', compact('post'));
+    }
+
+    public function update(Request $request, Post $post)
+    {
+        if ($post->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'content' => 'required|string|max:100',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $post->title = $request->input('title');
+        $post->content = $request->input('content');
+        $post->save();
+
+        return redirect()->route('posts.index')->with('success', 'ポストを更新しました');
     }
 }

@@ -16,18 +16,35 @@
             <button type="submit">投稿する</button>
         </form>
     </div>
-    <div class="card">
-        <p>投稿者: テストユーザー</p>
+    @if ($posts->isNotEmpty())
+        @foreach ($posts as $post)
+            <div class="card">
+                <p>投稿者: {{ $post->user->name }}</p>
+                <h3>{{ $post->title }}</h3>
 
-        <h3></h3>
+                <p>{{ $post->content }}</p>
 
-        <p></p>
+                <button><i class="fa-regular fa-heart"></i>
+                </button>
+                <span>いいね 件</span>
+                <p>コメント 0件</p>
 
-        <button><i class="fa-regular fa-heart"></i>
-        </button>
-        <span>いいね 件</span>
-        <p>コメント 0件</p>
-    </div>
+                @if ($post->user_id === Auth::id())
+                <div class="post-actions">
+                    <a href="{{ route('posts.edit', $post->id) }}" class="edit-btn">編集</a>
+
+                    <form action="{{ route('posts.destroy', $post->id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="delete-btn" onclick="return confirm('ポストを削除しますか？');">削除</button>
+                    </form>
+                </div>
+                @endif
+            </div>
+        @endforeach
+    @else
+        <p>まだ投稿はありません</p>
+    @endif
 
 
 @endsection

@@ -22,11 +22,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/top', [PostController::class, 'index'])->name('posts.index');
     Route::post('/top', [PostController::class, 'store'])->name('posts.store');
-
-
-    Route::get('/check-auth', function () {
-    dd(auth()->check(), auth()->id());
-});
+    Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+    Route::get('/posts/edit/{post}', [PostController::class, 'edit'])->name('posts.edit');
+    Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
 });
 
 require __DIR__ . '/auth.php';
