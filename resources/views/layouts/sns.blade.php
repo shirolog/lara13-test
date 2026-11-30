@@ -147,6 +147,44 @@
         .delete-btn {
             background: #e74c3c;
         }
+
+        .post-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .like-btn {
+            border: none;
+            background: none;
+            color: #999;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+
+        .like-btn.liked {
+            color: #e74c3c;
+        }
+
+        .post-footer form {
+            margin: 0;
+        }
+
+        .comment-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .like-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .like-area form {
+            margin: 0;
+        }
     </style>
 </head>
 

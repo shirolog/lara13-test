@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
     Route::get('/posts/edit/{post}', [PostController::class, 'edit'])->name('posts.edit');
     Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
+
+    Route::post('/posts/like/{post}', [LikeController::class, 'like'])->name('posts.like');
 });
 
 require __DIR__ . '/auth.php';

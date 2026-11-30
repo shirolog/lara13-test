@@ -23,22 +23,34 @@
                 <h3>{{ $post->title }}</h3>
 
                 <p>{{ $post->content }}</p>
-
-                <button><i class="fa-regular fa-heart"></i>
-                </button>
-                <span>いいね 件</span>
-                <p>コメント 0件</p>
+                <div class="post-footer">
+                    <div class="like-area">
+                        @if ($post->user_id !== Auth::id())
+                            <form action="{{ route('posts.like', $post->id) }}" method="POST">
+                                @csrf
+                                <button type="submit"
+                                    class="like-btn {{ $post->likes->contains('user_id', Auth::id()) ? 'liked' : '' }}"><i
+                                        class="{{ $post->likes->contains('user_id', Auth::id()) ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                </button>
+                            </form>
+                        @else
+                            <i class="fa-regular fa-heart"></i>
+                        @endif
+                        <span>{{ $post->likes_count }}件</span>
+                    </div>
+                    <p>コメント 0件</p>
+                </div>
 
                 @if ($post->user_id === Auth::id())
-                <div class="post-actions">
-                    <a href="{{ route('posts.edit', $post->id) }}" class="edit-btn">編集</a>
+                    <div class="post-actions">
+                        <a href="{{ route('posts.edit', $post->id) }}" class="edit-btn">編集</a>
 
-                    <form action="{{ route('posts.destroy', $post->id) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="delete-btn" onclick="return confirm('ポストを削除しますか？');">削除</button>
-                    </form>
-                </div>
+                        <form action="{{ route('posts.destroy', $post->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="delete-btn" onclick="return confirm('ポストを削除しますか？');">削除</button>
+                        </form>
+                    </div>
                 @endif
             </div>
         @endforeach
