@@ -193,8 +193,7 @@
         <h2>My SNS</h2>
         <nav>
             <a href="{{ route('posts.index') }}">トップ</a>
-            <a href="{{ route('profile.edit') }}">プロフィール</a>
-
+            <a href="{{ route('profile.edit') }}">{{ Auth::user()->name }}</a>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

@@ -77,4 +77,9 @@ class PostController extends Controller
 
         return redirect()->route('posts.index')->with('success', 'ポストを更新しました');
     }
+
+    public function show(Post $post)
+    {
+        return view('posts.show', compact('post'));
+    }
 }

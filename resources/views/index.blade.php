@@ -20,7 +20,7 @@
         @foreach ($posts as $post)
             <div class="card">
                 <p>投稿者: {{ $post->user->name }}</p>
-                <h3>{{ $post->title }}</h3>
+                <h3><a href="{{ route('posts.show', $post->id) }}">{{ $post->title }}</a></h3>
 
                 <p>{{ $post->content }}</p>
                 <div class="post-footer">

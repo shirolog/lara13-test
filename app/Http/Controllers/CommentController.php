@@ -2,9 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class CommentController extends Controller
 {
-    //
+    public function store(Request $request){
+        $validator = Validator::make($request->all(), [
+            'content' => 'required|max:255',
+            'post_id' => 'required|exists:posts,id',
+        ]);
+
+        if($validator->fails()){
+            return redirect()->route('posts.show', $request->input('post_id'))->withInput()->withErrors($validator);
+        }
+
+        $comment = new Comment();
+
+        $comment->post_id = $request->input('post_id');
+        $comment->user_id = Auth::id();
+        $comment->content = $request->input('content');
+        $comment->save();
+
+        return redirect()->route('posts.show', $request->input('post_id'))->with('success', 'コメントを投稿しました!');
+    }
 }
+
