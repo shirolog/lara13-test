@@ -149,9 +149,10 @@
         }
 
         .post-footer {
-            display: flex;
             align-items: center;
             gap: 20px;
+            margin-top: 15px;
+
         }
 
         .like-btn {
@@ -184,6 +185,68 @@
 
         .like-area form {
             margin: 0;
+        }
+
+        .post-detail h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .post-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-title h2 {
+            margin: 0;
+        }
+
+        .post-content {
+            min-height: 100px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .post-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+
+
+        .post-back {
+            margin-top: 15px;
+        }
+
+        .comment {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .comment p {
+            margin-bottom: 8px;
+        }
+
+        .comment small {
+            color: #888;
+        }
+
+        .comments textarea,
+        .card textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
         }
     </style>
 </head>

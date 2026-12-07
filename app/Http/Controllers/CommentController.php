@@ -9,13 +9,14 @@ use Illuminate\Support\Facades\Validator;
 
 class CommentController extends Controller
 {
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'content' => 'required|max:255',
             'post_id' => 'required|exists:posts,id',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return redirect()->route('posts.show', $request->input('post_id'))->withInput()->withErrors($validator);
         }
 
@@ -28,5 +29,17 @@ class CommentController extends Controller
 
         return redirect()->route('posts.show', $request->input('post_id'))->with('success', 'コメントを投稿しました!');
     }
-}
 
+    public function destroy(Comment $comment)
+    {
+        if ($comment->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $postId = $comment->post_id;
+
+        $comment->delete();
+
+        return redirect()->route('posts.show', $postId)->with('success', 'コメントを削除しました!');
+    }
+}

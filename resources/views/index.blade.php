@@ -20,9 +20,9 @@
         @foreach ($posts as $post)
             <div class="card">
                 <p>投稿者: {{ $post->user->name }}</p>
-                <h3><a href="{{ route('posts.show', $post->id) }}">{{ $post->title }}</a></h3>
+                <h3><a href="{{ route('posts.show', $post->id) }}">投稿タイトル: {{ $post->title }}</a></h3>
 
-                <p>{{ $post->content }}</p>
+                <p>投稿内容: {{ $post->content }}</p>
                 <div class="post-footer">
                     <div class="like-area">
                         @if ($post->user_id !== Auth::id())
@@ -36,9 +36,9 @@
                         @else
                             <i class="fa-regular fa-heart"></i>
                         @endif
-                        <span>{{ $post->likes_count }}件</span>
+                        <span>いいね: {{ $post->likes_count }}件</span>
                     </div>
-                    <p>コメント 0件</p>
+                    <p>コメント: {{ $post->comments_count }}件</p>
                 </div>
 
                 @if ($post->user_id === Auth::id())

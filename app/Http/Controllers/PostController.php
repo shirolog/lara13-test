@@ -11,7 +11,10 @@ class PostController extends Controller
 {
     public function index()
     {
-        $posts = Post::with('user')->withCount('likes')->latest()->get();
+        $posts = Post::with('user')
+            ->withCount(['likes', 'comments'])
+            ->latest()
+            ->get();
         return view('index', compact('posts'));
     }
 
@@ -41,7 +44,7 @@ class PostController extends Controller
         if ($post->user_id !== Auth::id()) {
             abort(403);
         }
-        
+
         $post->delete();
 
         return redirect()->route('posts.index')->with('success', 'ポストを削除しました！');
@@ -80,6 +83,7 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
+        $post->load(['user', 'comments.user'])->loadCount(['likes', 'comments']);
         return view('posts.show', compact('post'));
     }
 }

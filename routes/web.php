@@ -21,7 +21,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-
     Route::get('/top', [PostController::class, 'index'])->name('posts.index');
     Route::post('/top', [PostController::class, 'store'])->name('posts.store');
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
@@ -31,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/posts/like/{post}', [LikeController::class, 'like'])->name('posts.like');
 
     Route::post('posts/comment/store', [CommentController::class, 'store'])->name('comments.store');
+    Route::delete('posts/comment/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
 
 require __DIR__ . '/auth.php';
