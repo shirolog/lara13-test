@@ -248,6 +248,43 @@
             border-radius: 5px;
             resize: vertical;
         }
+
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comment-actions form {
+            display: inline-flex;
+            margin: 0;
+        }
+
+        .comment-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 16px;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .comment-actions form button {
+            background: #e74c3c;
+        }
+
+        .comment-actions a {
+            background: #3498db;
+        }
     </style>
 </head>
 

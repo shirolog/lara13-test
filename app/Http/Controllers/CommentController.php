@@ -42,4 +42,33 @@ class CommentController extends Controller
 
         return redirect()->route('posts.show', $postId)->with('success', 'コメントを削除しました!');
     }
+
+    public function edit(Comment $comment)
+    {
+        if ($comment->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        return view('comments.edit', compact('comment'));
+    }
+
+    public function update(Request $request, Comment $comment)
+    {
+        if ($comment->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'content' => 'required|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withInput()->withErrors($validator);
+        }
+
+        $comment->content = $request->input('content');
+        $comment->save();
+
+        return redirect()->route('posts.show', $comment->post_id)->with('success', 'コメントを更新しました!');
+    }
 }

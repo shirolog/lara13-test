@@ -58,11 +58,17 @@
                         <p>{{ $comment->content }}</p>
                         <small>{{ $comment->created_at->format('Y/m/d H:i') }}</small>
                         @if ($comment->user_id === Auth::id())
-                            <form action="{{ route('comments.destroy', $comment->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn">削除</button>
-                            </form>
+                            <div class="comment-actions">
+                                <form action="{{ route('comments.destroy', $comment->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" onclick="return confirm('コメントを削除しますか？');"
+                                        class="btn">削除</button>
+                                </form>
+
+                                <a href="{{ route('comments.edit', ['comment' => $comment->id, 'post' => $post->id]) }}" class="btn">編集</a>
+
+                            </div>
                         @endif
                     </div>
                 @endforeach
