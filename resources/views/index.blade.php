@@ -5,58 +5,81 @@
 @section('content')
     <h1>投稿一覧</h1>
 
-    <div class="card">
-        <h2>新しい投稿</h2>
-        <form action="{{ route('posts.store') }}" method="POST">
-            @csrf
-            <input type="text" name="title" placeholder="タイトル">
-            <br><br>
-            <textarea name="content" placeholder="投稿内容" id="" cols="30" rows="10"></textarea>
-            <br><br>
-            <button type="submit">投稿する</button>
-        </form>
-    </div>
-    @if ($posts->isNotEmpty())
-        @foreach ($posts as $post)
-            <div class="card">
-                <p>投稿者: {{ $post->user->name }}</p>
-                <h3><a href="{{ route('posts.show', $post->id) }}">投稿タイトル: {{ $post->title }}</a></h3>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="card-title mb-3">新しい投稿</h2>
 
-                <p>投稿内容: {{ $post->content }}</p>
-                <div class="post-footer">
-                    <div class="like-area">
-                        @if ($post->user_id !== Auth::id())
-                            <form action="{{ route('posts.like', $post->id) }}" method="POST">
-                                @csrf
-                                <button type="submit"
-                                    class="like-btn {{ $post->likes->contains('user_id', Auth::id()) ? 'liked' : '' }}"><i
-                                        class="{{ $post->likes->contains('user_id', Auth::id()) ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
-                                </button>
-                            </form>
-                        @else
-                            <i class="fa-regular fa-heart"></i>
-                        @endif
-                        <span>いいね: {{ $post->likes_count }}件</span>
-                    </div>
-                    <p>コメント: {{ $post->comments_count }}件</p>
+            <form action="{{ route('posts.store') }}" method="POST">
+                @csrf
+
+                <div class="mb-3">
+                    <input type="text" name="title" class="form-control" placeholder="タイトル">
                 </div>
 
-                @if ($post->user_id === Auth::id())
-                    <div class="post-actions">
-                        <a href="{{ route('posts.edit', $post->id) }}" class="edit-btn">編集</a>
+                <div class="mb-3">
+                    <textarea name="content" class="form-control" rows="5" placeholder="投稿内容"></textarea>
+                </div>
 
-                        <form action="{{ route('posts.destroy', $post->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="delete-btn" onclick="return confirm('ポストを削除しますか？');">削除</button>
-                        </form>
+                <button type="submit" class="btn btn-primary">投稿する</button>
+            </form>
+        </div>
+    </div>
+
+    @if ($posts->isNotEmpty())
+        @foreach ($posts as $post)
+            <div class="card mb-4">
+                <div class="card-body">
+                    <p class="text-muted small mb-2">投稿者: {{ $post->user->name }}</p>
+                    <h3 class="card-title"><a href="{{ route('posts.show', $post->id) }}">投稿タイトル: {{ $post->title }}</a>
+                    </h3>
+
+                    <p class="card-text">投稿内容: {{ $post->content }}</p>
+
+                    <div class="d-flex align-items-center gap-4 mt-3">
+
+                        <div class="d-flex align-items-center gap-2">
+                            @if ($post->user_id !== Auth::id())
+                                <form action="{{ route('posts.like', $post->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit"
+                                        class="btn btn-link p-0 {{ $post->likes->contains('user_id', Auth::id()) ? 'text-danger' : 'text-secondary' }}">
+                                        <i
+                                            class="{{ $post->likes->contains('user_id', Auth::id()) ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                    </button>
+                                </form>
+                            @else
+                                <i class="fa-regular fa-heart text-secondary"></i>
+                            @endif
+
+                            <span>いいね: {{ $post->likes_count }}件</span>
+                        </div>
+
+                        <span>コメント: {{ $post->comments_count }}件</span>
+
                     </div>
-                @endif
+
+                    @if ($post->user_id === Auth::id())
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <a href="{{ route('posts.edit', $post->id) }}" class="btn btn-primary btn-sm">
+                                編集
+                            </a>
+
+                            <form action="{{ route('posts.destroy', $post->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('ポストを削除しますか？');">
+                                    削除
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                </div>
             </div>
         @endforeach
+        {{ $posts->onEachSide(1)->links('pagination::bootstrap-5') }}
     @else
         <p>まだ投稿はありません</p>
     @endif
-
 
 @endsection

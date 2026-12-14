@@ -286,22 +286,30 @@
             background: #3498db;
         }
     </style>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
-    <header>
-        <h2>My SNS</h2>
-        <nav>
-            <a href="{{ route('posts.index') }}">トップ</a>
-            <a href="{{ route('profile.edit') }}">{{ Auth::user()->name }}</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ route('posts.index') }}">My SNS</a>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit">ログアウト</button>
-            </form>
-        </nav>
-    </header>
-    <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <a class="nav-link text-white" href="{{ route('posts.index') }}">トップ</a>
+
+                <a class="nav-link text-white" href="{{ route('profile.edit') }}">
+                    {{ Auth::user()->name }}
+                </a>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn btn-danger btn-sm">ログアウト</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-4">
         @include('components.alert')
         @yield('content')
     </div>

@@ -14,7 +14,7 @@ class PostController extends Controller
         $posts = Post::with('user')
             ->withCount(['likes', 'comments'])
             ->latest()
-            ->get();
+            ->paginate(1);
         return view('index', compact('posts'));
     }
 
