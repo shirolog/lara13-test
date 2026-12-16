@@ -4,29 +4,47 @@
 
 @section('content')
     <div class="card">
-        <h2>投稿編集</h2>
-        <form action="{{ route('posts.update', $post->id) }}" method="POST">
-            @csrf
-            @method('PUT')
-            <div class="form-group">
-                <label for="title">タイトル</label>
-                <input type="text" id="title" name="title" value="{{ old('title', $post->title) }}">
-                @error('title')
-                    <p>{{ $message }}</p>
-                @enderror
-            </div>
+        <div class="card-body">
+            <h2 class="card-title mb-4">投稿編集</h2>
 
-            <div class="form-group">
-                <label for="content" id="content">本文</label>
-                <textarea name="content" id="content" cols="30" rows="10">{{ old('content', $post->content) }}</textarea>
-                @error('content')
-                    <p>{{ $message }}</p>
-                @enderror
-            </div>
+            <form action="{{ route('posts.update', $post->id) }}" method="POST">
+                @csrf
+                @method('PUT')
 
-            <button type="submit">更新する</button>
-        </form>
+                <div class="mb-3">
+                    <label for="title" class="form-label">タイトル</label>
+                    <input type="text" id="title" name="title" class="form-control"
+                        value="{{ old('title', $post->title) }}">
 
-        <br><a href="{{ route('posts.index') }}">戻る</a>
+                    @error('title')
+                        <p class="text-danger small mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label for="content" class="form-label">本文</label>
+                    <textarea name="content" id="content" class="form-control" rows="5">{{ old('content', $post->content) }}</textarea>
+
+                    @error('content')
+                        <p class="text-danger small mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        更新する
+                    </button>
+
+                    <a href="{{ route('posts.show', [
+                        'post' => $post->id,
+                        'post_page'=> request('post_page'),
+                        'comment_page' => request('comment_page'),
+                    ]) }}"
+                        class="btn btn-outline-secondary">
+                        戻る
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 @endsection

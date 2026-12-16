@@ -30,7 +30,9 @@
             <div class="card mb-4">
                 <div class="card-body">
                     <p class="text-muted small mb-2">投稿者: {{ $post->user->name }}</p>
-                    <h3 class="card-title"><a href="{{ route('posts.show', $post->id) }}">投稿タイトル: {{ $post->title }}</a>
+                    <h3 class="card-title"><a class="text-decoration-none"
+                            href="{{ route('posts.show', ['post' => $post->id, 'post_page' => request('post_page')]) }}">投稿タイトル:
+                            {{ $post->title }}</a>
                     </h3>
 
                     <p class="card-text">投稿内容: {{ $post->content }}</p>
@@ -77,7 +79,7 @@
                 </div>
             </div>
         @endforeach
-        {{ $posts->onEachSide(1)->links('pagination::bootstrap-5') }}
+        {{ $posts->onEachSide(1)->withQueryString()->links('vendor.pagination.custom-bootstrap') }}
     @else
         <p>まだ投稿はありません</p>
     @endif

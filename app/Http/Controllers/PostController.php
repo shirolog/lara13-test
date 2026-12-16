@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +15,7 @@ class PostController extends Controller
         $posts = Post::with('user')
             ->withCount(['likes', 'comments'])
             ->latest()
-            ->paginate(1);
+            ->paginate(1, ['*'], 'post_page');
         return view('index', compact('posts'));
     }
 
@@ -83,7 +84,9 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        $post->load(['user', 'comments.user'])->loadCount(['likes', 'comments']);
-        return view('posts.show', compact('post'));
+        $post->loadCount(['likes', 'comments']);
+
+        $comments = $post->comments()->with('user')->latest()->paginate(1, ['*'], 'comment_page');
+        return view('posts.show', compact('post', 'comments'));
     }
 }
