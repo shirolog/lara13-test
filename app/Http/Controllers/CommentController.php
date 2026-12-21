@@ -69,6 +69,8 @@ class CommentController extends Controller
         $comment->content = $request->input('content');
         $comment->save();
 
-        return redirect()->route('posts.show', $comment->post_id)->with('success', 'コメントを更新しました!');
+        return redirect()
+            ->route('posts.show', ['post' => $comment->post_id, 'comment' => $comment->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')])
+            ->with('success', 'コメントを更新しました!');
     }
 }

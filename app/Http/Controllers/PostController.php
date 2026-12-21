@@ -79,14 +79,33 @@ class PostController extends Controller
         $post->content = $request->input('content');
         $post->save();
 
-        return redirect()->route('posts.index')->with('success', 'ポストを更新しました');
+        
+        if ($request->input('return_to') === 'show') {
+            return redirect()
+                ->route('posts.show', [
+                    'post' => $post->id,
+                    'post_page' => $request->input('post_page'),
+                    'comment_page' => $request->input('comment_page'),
+                ])
+                ->with('success', 'ポストを更新しました');
+        }
+
+        return redirect()
+            ->route('posts.index', [
+                'post_page' => $request->input('post_page'),
+            ])
+            ->with('success', 'ポストを更新しました');
     }
 
     public function show(Post $post)
     {
         $post->loadCount(['likes', 'comments']);
 
-        $comments = $post->comments()->with('user')->latest()->paginate(1, ['*'], 'comment_page');
+        $comments = $post
+            ->comments()
+            ->with('user')
+            ->latest()
+            ->paginate(1, ['*'], 'comment_page');
         return view('posts.show', compact('post', 'comments'));
     }
 }

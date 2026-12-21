@@ -29,7 +29,8 @@
 
             @if ($post->user_id === Auth::id())
                 <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page'=> request('post_page'), 'comment_page' => request('comment_page')]) }}" class="btn btn-primary btn-sm">
+                    <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page'), 'return_to' => 'show']) }}"
+                        class="btn btn-primary btn-sm">
                         編集
                     </a>
 
