@@ -12,10 +12,16 @@ class PostController extends Controller
 {
     public function index()
     {
-        $posts = Post::with('user')
-            ->withCount(['likes', 'comments'])
-            ->latest()
-            ->paginate(1, ['*'], 'post_page');
+        $keyword = request('keyword');
+
+        $posts = Post::with('user')->withCount(['likes', 'comments']);
+
+        if ($keyword) {
+            $posts = $posts->where('title', 'like', '%' . $keyword . '%')->orWhere('content', 'like', '%' . $keyword . '%');
+        }
+
+        $posts = $posts->latest()->paginate(1, ['*'], 'post_page');
+
         return view('index', compact('posts'));
     }
 
@@ -79,7 +85,6 @@ class PostController extends Controller
         $post->content = $request->input('content');
         $post->save();
 
-        
         if ($request->input('return_to') === 'show') {
             return redirect()
                 ->route('posts.show', [

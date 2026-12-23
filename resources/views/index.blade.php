@@ -25,6 +25,25 @@
         </div>
     </div>
 
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="{{ route('posts.index') }}" method="GET">
+                <div class="input-group">
+                    <input type="text" name="keyword" class="form-control" placeholder="タイトル・本文で検索"
+                        value="{{ request('keyword') }}">
+
+                    <button type="submit" class="btn btn-primary">
+                        検索
+                    </button>
+
+                    <a href="{{ route('posts.index') }}" class="btn btn-outline-secondary">
+                        クリア
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
     @if ($posts->isNotEmpty())
         @foreach ($posts as $post)
             <div class="card mb-4">
@@ -62,7 +81,8 @@
 
                     @if ($post->user_id === Auth::id())
                         <div class="d-flex justify-content-end gap-2 mt-3">
-                            <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page' => request('post_page'), 'return_to' => 'index']) }}" class="btn btn-primary btn-sm">
+                            <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page' => request('post_page'), 'return_to' => 'index']) }}"
+                                class="btn btn-primary btn-sm">
                                 編集
                             </a>
 
